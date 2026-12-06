@@ -1,0 +1,12 @@
+.git
+.github
+.gitlab-ci.yml
+.gitignore
+.dockerignore
+.pytest_cache
+.venv
+**/__pycache__
+tests
+docs
+pytest.ini
+*.md

@@ -1,7 +1,7 @@
 # Бланк аналізів (Lab Report)
 
 Модуль медичної системи для ведення бланка лабораторних аналізів пацієнта.  
-Виконано в межах **Комп'ютерного практикуму №4** з дисципліни «Принципи побудови програмних систем» (**Варіант №5**).
+Виконано в межах **Комп'ютерного практикуму №4-5** з дисципліни «Принципи побудови програмних систем» (**Варіант №5**).
 
 ## Функціональність (юз-кейси)
 
@@ -75,6 +75,9 @@ classDiagram
 
 ```
 ppps_rep/
+├── .github/
+│   └── workflows/
+│       └── ci.yml     # конвеєр GitHub Actions (test + build)
 ├── lab/
 │   ├── __init__.py
 │   ├── models.py      # Indicator, Result, винятки
@@ -83,6 +86,8 @@ ppps_rep/
 │   └── test_lab.py    # unit-тести (pytest)
 ├── docs/
 │   └── lab_report_class_diagram.png
+├── Dockerfile         # опис Docker-образу
+├── .dockerignore
 ├── main.py            # демонстрація трьох юз-кейсів
 ├── pytest.ini
 └── README.md
@@ -110,6 +115,24 @@ pytest -v
 ```
 
 Тести покривають: кожен юз-кейс, порушення правил (`pytest.raises`) і граничні значення (рівно `low` та рівно `high` — це норма).
+
+## CI
+
+Конвеєр GitHub Actions (`.github/workflows/ci.yml`) запускається на кожен `push` і `pull request` у `main` і складається з двох стадій:
+
+1. **test**: встановлює pytest і запускає `pytest -v`.
+2. **build**: виконується лише після успішної `test`; збирає Docker-образ з `Dockerfile` і один раз його запускає.
+
+![CI](https://github.com/ma-ginta/ppps_rep/actions/workflows/ci.yml/badge.svg)
+
+### Запуск образу локально
+
+```bash
+docker build -t lab-report .
+docker run --rm lab-report
+```
+
+Образ містить лише код модуля (`lab/`) і `main.py`; тести та файли розробки виключені через `.dockerignore`.
 
 ## Автор
 
